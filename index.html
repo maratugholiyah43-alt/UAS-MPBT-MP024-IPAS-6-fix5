@@ -18,8 +18,13 @@
       --danger: #d94343;
       --danger-soft: #fdeaea;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, -apple-system, sans-serif; background: var(--bg-page); color: var(--text-main); overflow: hidden; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page); color: var(--text-main); overflow: hidden;
+    }
     .app-shell { width: 100%; height: 100dvh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
     .screen { display: none; width: 100%; max-width: 520px; height: 100%; overflow-y: auto; padding: 10px; }
     .screen.active { display: flex; flex-direction: column; }
@@ -31,9 +36,9 @@
     .pill-badge { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #e8f8ef; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
     .btn-teacher-top { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
     .hero-body { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .hero-eyebrow { font-size: 10px; font-weight: 800; color: #f9d876; letter-spacing: 0.7px; }
+    .hero-eyebrow { font-size: 10px; font-weight: 800; color: #f9d876; letter-spacing: 0.7px; margin-bottom: 2px; }
     .hero-title { font-size: 21px; line-height: 1.08; font-weight: 900; margin: 0 0 3px; }
-    .hero-sub { font-size: 11px; color: #d8efe2; margin: 0; }
+    .hero-sub { font-size: 11px; line-height: 1.25; color: #d8efe2; margin: 0; }
     .hero-jeep { width: 68px; height: 56px; flex-shrink: 0; }
 
     .home-body { padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 6px; }
@@ -41,8 +46,8 @@
     .guide-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .guide-title { font-size: 12px; font-weight: 800; color: var(--green-dark); }
     .mission-pill { background: #fff4d6; color: #8c6200; border: 1px solid #f4d98e; font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-    .guide-list { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: #365042; }
-    .guide-item { display: flex; gap: 6px; }
+    .guide-list { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; line-height: 1.25; color: #365042; }
+    .guide-item { display: flex; align-items: flex-start; gap: 6px; }
     .guide-ico { width: 15px; text-align: center; flex-shrink: 0; }
 
     .dev-info-box { background: #f9fcf9; border: 1px solid #d7e8dd; border-radius: 12px; padding: 7px 10px; }
@@ -51,9 +56,9 @@
     .dev-info-key { font-weight: 800; color: #4f6a5c; white-space: nowrap; }
     .dev-info-val { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .field-label { font-size: 10px; font-weight: 800; color: #4f6a5c; margin-bottom: 2px; text-transform: uppercase; }
-    .input-text, .input-area { width: 100%; padding: 7px 10px; border-radius: 11px; border: 1.5px solid #cfe2d6; font-size: 12.5px; font-weight: 600; outline: none; background: #fbfdfb; font-family: inherit; }
-    .input-area { resize: vertical; min-height: 58px; }
+    .field-label { font-size: 10px; font-weight: 800; letter-spacing: 0.4px; color: #4f6a5c; margin-bottom: 2px; text-transform: uppercase; }
+    .input-text, .input-area { width: 100%; padding: 7px 10px; border-radius: 11px; border: 1.5px solid #cfe2d6; font-size: 12.5px; font-weight: 600; color: var(--text-main); outline: none; background: #fbfdfb; font-family: inherit; }
+    .input-area { resize: vertical; min-height: 58px; line-height: 1.35; }
     .kelas-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .kelas-btn { padding: 7px 6px; border-radius: 10px; border: 1.5px solid #cfe2d6; background: #f8fbf9; font-weight: 800; font-size: 12px; cursor: pointer; }
     .kelas-btn.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
@@ -118,11 +123,24 @@
     .animal-hero { background: #e6f8ef; padding: 14px 16px 16px; text-align: center; }
     .animal-tag { display: inline-block; background: #f6c445; color: #462f00; font-size: 10.5px; font-weight: 900; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }
     .timer-paused-note { display: inline-block; background: #155136; color: #fff; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-left: 4px; margin-bottom: 8px; }
-    .animal-photo-frame { width: 100%; height: 220px; border-radius: 14px; border: 2px solid #cbead8; background: #f4fbf7; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px; }
-    .animal-photo { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+    .animal-photo-frame { position: relative; width: 100%; height: 220px; border-radius: 14px; border: 2px solid #cbead8; background: #f4fbf7; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px; }
+    .animal-photo { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; filter: none !important; transform: none !important; }
     .animal-name-big { font-size: 30px; font-weight: 900; color: var(--green-dark); margin: 10px 0 2px; }
     .btn-blur-toggle { margin-top: 8px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid #9fd4b7; background: #fff; color: var(--green-dark); font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .btn-blur-toggle.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+
+    /* Blur area muka/tengah saja */
+    .face-blur-mask {
+      position: absolute; left: 50%; top: 34%; width: 44%; height: 36%;
+      transform: translate(-50%, -50%); border-radius: 50%;
+      backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px);
+      background: rgba(255, 255, 255, 0.14); pointer-events: none; z-index: 2;
+    }
+    .face-blur-mask.off { display: none; }
+    .album-thumb, .photo-preview-box { position: relative; overflow: hidden; }
+    .album-thumb .face-blur-mask { top: 44%; width: 52%; height: 48%; }
+    .photo-preview-box .face-blur-mask { left: 46px; top: 50%; width: 44px; height: 38px; }
+
     .animal-body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
     .animal-head-row { display: flex; justify-content: space-between; align-items: center; }
     .animal-title { font-size: 20px; font-weight: 900; color: var(--green-dark); margin: 0; }
@@ -161,8 +179,8 @@
     .album-item.unlocked { border-style: solid; border-color: #21a666; background: #fff; cursor: pointer; }
     .album-num { position: absolute; top: 7px; left: 9px; font-size: 11px; font-weight: 800; color: #6b8175; }
     .album-check { position: absolute; top: 6px; right: 7px; width: 20px; height: 20px; border-radius: 50%; background: #1ca66b; color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-    .album-thumb { height: 74px; display: flex; align-items: center; justify-content: center; font-size: 32px; margin-top: 8px; background: #f4fbf7; border-radius: 10px; padding: 4px; overflow: hidden; }
-    .album-thumb img { max-height: 66px; max-width: 100%; border-radius: 7px; object-fit: contain; }
+    .album-thumb { height: 74px; display: flex; align-items: center; justify-content: center; font-size: 32px; margin-top: 8px; background: #f4fbf7; border-radius: 10px; padding: 4px; }
+    .album-thumb img { max-height: 66px; max-width: 100%; border-radius: 7px; object-fit: contain; filter: none !important; transform: none !important; }
     .album-label { font-size: 12px; font-weight: 800; color: #7a8d83; margin-top: 6px; }
     .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .filter-btn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #cfe2d6; background: #f6fbf8; color: var(--green-dark); font-size: 12px; font-weight: 800; cursor: pointer; }
@@ -183,7 +201,7 @@
     .opts-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .ans-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; }
     .photo-preview-box { display: flex; align-items: center; gap: 10px; background: #eef8f2; border: 1px dashed #9fd4b7; border-radius: 12px; padding: 8px 10px; }
-    .photo-preview-img { width: 72px; height: 56px; border-radius: 9px; object-fit: contain; background: #fff; border: 1px solid #cce3d6; padding: 2px; }
+    .photo-preview-img { width: 72px; height: 56px; border-radius: 9px; object-fit: contain; background: #fff; border: 1px solid #cce3d6; padding: 2px; filter: none !important; transform: none !important; }
     .photo-preview-placeholder { width: 72px; height: 56px; border-radius: 9px; background: #fff; border: 1px solid #cce3d6; display: flex; align-items: center; justify-content: center; font-size: 24px; }
     .btn-sm { padding: 5px 10px; border-radius: 8px; border: 1px solid #cfe2d6; background: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer; color: var(--green-dark); }
     .btn-sm.del { border-color: #f2b4b4; color: #c62828; background: #fff8f8; }
@@ -274,16 +292,16 @@
 </div>
 
 <div id="modalQuiz" class="modal-backdrop"><div class="modal-card"><div class="quiz-top"><span class="cat-pill" id="quizCat">IPAS</span><span class="reward-pill" id="quizReward">Benar: +150 &amp; +1 Gerbong</span></div><div class="quiz-timer-inline" id="quizTimerInline">⏸️ Waktu dijeda • Sisa: 02:00</div><h3 class="quiz-q" id="quizQuestion">Pertanyaan...</h3><div class="quiz-options" id="quizOptions"></div><div class="feedback-box" id="quizFeedback"></div><button class="btn-primary" id="btnAfterQuiz" style="display:none;" onclick="afterQuizAction()">Lihat Kartu Satwa! 🐾</button></div></div>
-<div id="modalAnimal" class="modal-backdrop"><div class="modal-card animal-modal-card"><div class="animal-hero"><span class="animal-tag">SATWA NUSANTARA TERUNGKAP!</span><span class="timer-paused-note" id="animalTimerBadge">⏸️ Timer Berhenti</span><div id="animalMedia"></div><button type="button" class="btn-blur-toggle active" id="btnToggleAnimalBlur" onclick="toggleAnimalBlur()">🙈 Blur Foto: ON</button></div><div class="animal-body"><div class="animal-head-row"><div><h3 class="animal-title" id="animalName">Orangutan</h3><div class="animal-origin" id="animalOrigin">KALIMANTAN</div></div><div class="animal-emoji" id="animalEmoji">🦧</div></div><div class="info-box"><div class="info-box-title" id="animalIntroTitle">Kenalan dengan Orangutan yuk!</div><div id="animalIntro">...</div></div><div class="info-box fact"><div class="info-box-title">Tahukah Kamu?</div><div id="animalFact">...</div></div><button class="btn-primary" onclick="closeAnimalModal()">Lanjutkan</button></div></div></div>
+<div id="modalAnimal" class="modal-backdrop"><div class="modal-card animal-modal-card"><div class="animal-hero"><span class="animal-tag">SATWA NUSANTARA TERUNGKAP!</span><span class="timer-paused-note" id="animalTimerBadge">⏸️ Timer Berhenti</span><div id="animalMedia"></div><button type="button" class="btn-blur-toggle active" id="btnToggleAnimalBlur" onclick="toggleAnimalBlur()">🙈 Blur Muka: ON</button></div><div class="animal-body"><div class="animal-head-row"><div><h3 class="animal-title" id="animalName">Orangutan</h3><div class="animal-origin" id="animalOrigin">KALIMANTAN</div></div><div class="animal-emoji" id="animalEmoji">🦧</div></div><div class="info-box"><div class="info-box-title" id="animalIntroTitle">Kenalan dengan Orangutan yuk!</div><div id="animalIntro">...</div></div><div class="info-box fact"><div class="info-box-title">Tahukah Kamu?</div><div id="animalFact">...</div></div><button class="btn-primary" onclick="closeAnimalModal()">Lanjutkan</button></div></div></div>
 <div id="modalResult" class="modal-backdrop"><div class="modal-card result-modal-card"><div class="result-banner" id="resultBanner"><div class="result-badge-pill" id="resultBadgePill">PETUALANGAN SELESAI</div><div class="result-hero-icon" id="resultHeroIcon">🎉</div><h2 class="result-heading" id="resultHeading">Yeay, Selamat!</h2><div class="result-sub-id" id="resultIdentity">Nama • VI-A</div></div><div class="result-content"><div class="result-msg-card high-rank" id="resultPraise">Yeay, selamat!!</div><div class="result-grid"><div class="stat-box"><div class="stat-num" id="resScore">0</div><div class="stat-lbl">Total Skor</div></div><div class="stat-box"><div class="stat-num" id="resCorrect">0</div><div class="stat-lbl">Jawaban Benar</div></div><div class="stat-box"><div class="stat-num" id="resStars">0</div><div class="stat-lbl">Bintang</div></div><div class="stat-box"><div class="stat-num" id="resAnimals">0</div><div class="stat-lbl">Satwa Ditemukan</div></div></div><div id="saveDbStatus" style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;text-align:center;">Menyimpan ke Papan Peringkat...</div><button class="btn-yellow" style="margin-bottom:8px;" onclick="openLeaderboard()">🏆 Lihat Papan Peringkat</button><button class="btn-primary" onclick="showScreen('screenHome'); document.getElementById('modalResult').classList.remove('show');">Main Lagi ↻</button></div></div></div>
 <div id="modalLogin" class="modal-backdrop"><div class="modal-card"><h3 style="margin:0 0 8px;color:var(--green-dark);">🔐 Masuk Mode Edit Guru</h3><p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">Masukkan kata sandi guru (bawaan: <b>guru123</b>).</p><input id="inputTeacherPin" class="input-text" type="password" placeholder="Kata sandi..." style="margin-bottom:10px;"/><div id="loginWarn" class="warn-box" style="margin-bottom:10px;">Kata sandi salah!</div><div style="display:flex;gap:8px;"><button class="btn-outline" onclick="document.getElementById('modalLogin').classList.remove('show')">Batal</button><button class="btn-primary" onclick="verifyTeacherPin()">Masuk</button></div></div></div>
+
 <script>
 const DEFAULT_DB_URL = "https://game-edukasi-siswa-default-rtdb.asia-southeast1.firebasedatabase.app/";
 const LS_CONFIG = "jsn_config_v6", LS_ALBUM = "jsn_album_v6", LS_LOCAL_LB = "jsn_local_lb_v6";
 const DEFAULT_SETTINGS = { duration: 120, questionCount: 10, ptsRight: 150, ptsStar: 10, penaltySec: 5, teacherPin: "guru123", dbUrl: DEFAULT_DB_URL };
-
 const DEFAULT_ANIMALS = [
-  { id: 1, name: "Orangutan", origin: "Kalimantan", emoji: "🦧", img: "", introTitle: "Kenalan dengan Orangutan yuk!", intro: "Orangutan adalah hewan yang pandai memanjat pohon di hutan Kalimantan.", fact: "Orangutan dijuluki tukang kebun hutan karena membantu menyebarkan biji tanaman." },
+  { id: 1, name: "Orangutan", origin: "Kalimantan", emoji: "🦧", img: "", introTitle: "Kenalan dengan Orangutan yuk!", intro: "Orangutan pandai memanjat pohon di hutan Kalimantan.", fact: "Dijuluki tukang kebun hutan karena membantu menyebarkan biji tanaman." },
   { id: 2, name: "Harimau Sumatra", origin: "Sumatra", emoji: "🐅", img: "", introTitle: "Kenalan dengan Harimau Sumatra yuk!", intro: "Harimau Sumatra hidup di Pulau Sumatra dengan pola belang khas.", fact: "Pola belang tiap harimau berbeda seperti sidik jari manusia." },
   { id: 3, name: "Owa Jawa", origin: "Jawa", emoji: "🐒", img: "", introTitle: "Kenalan dengan Owa Jawa yuk!", intro: "Owa Jawa adalah primata tanpa ekor di hutan Pulau Jawa.", fact: "Lengannya lebih panjang dari kakinya untuk berayun lincah." },
   { id: 4, name: "Komodo", origin: "Nusa Tenggara Timur", emoji: "🦎", img: "", introTitle: "Kenalan dengan Komodo yuk!", intro: "Komodo adalah kadal terbesar di dunia asal NTT.", fact: "Lidahnya bercabang membantu mendeteksi arah mangsa." },
@@ -294,7 +312,6 @@ const DEFAULT_ANIMALS = [
   { id: 9, name: "Maleo", origin: "Sulawesi", emoji: "🐦", img: "", introTitle: "Kenalan dengan Burung Maleo yuk!", intro: "Burung khas Sulawesi yang mengubur telurnya di tanah hangat.", fact: "Telurnya 5–6 kali lebih besar dari telur ayam." },
   { id: 10, name: "Babirusa", origin: "Sulawesi", emoji: "🐗", img: "", introTitle: "Kenalan dengan Babirusa yuk!", intro: "Hewan liar Sulawesi dengan taring melengkung ke atas.", fact: "Taring jantannya cukup rapuh meski tampak kuat." }
 ];
-
 const DEFAULT_QUESTIONS = [
   { cat: "Sistem Pencernaan", q: "Saluran yang mendorong makanan dari mulut ke lambung adalah?", opts: ["Kerongkongan", "Trakea", "Bronkus", "Alveoli"], ans: 0, exp: "Kerongkongan menghubungkan mulut dengan lambung." },
   { cat: "Sistem Pencernaan", q: "Penyerapan sari makanan berlangsung di usus halus. Benar/Salah?", opts: ["Benar", "Salah", "-", "-"], ans: 0, exp: "Sari makanan diserap di usus halus." },
@@ -307,49 +324,25 @@ const DEFAULT_QUESTIONS = [
   { cat: "Tokoh Pahlawan", q: "Pangeran Antasari & Ki Hadjar Dewantara pahlawan nasional. Benar/Salah?", opts: ["Benar", "Salah", "-", "-"], ans: 0, exp: "Keduanya tokoh pahlawan nasional Indonesia." },
   { cat: "Tokoh Pahlawan", q: "Pahlawan nasional asal Papua pada materi?", opts: ["Silas Papare", "Pattimura", "Pangeran Antasari", "Sam Ratulangi"], ans: 0, exp: "Silas Papare berasal dari Papua." }
 ];
-
 const PRAISE_CORRECT = ["Masyaallah, anak hebat! Jawabanmu tepat sekali!", "Luar biasa! Jejak satwa Nusantara ditemukan!", "Hebat sekali! Teruskan semangat belajarmu ya!"];
 const PRAISE_WRONG = ["Belum tepat, tidak apa-apa! Coba lagi ya!", "Hampir benar! Tetap semangat!", "Baca penjelasannya supaya makin paham!"];
 
-let config = loadConfig();
-let unlockedAlbum = JSON.parse(localStorage.getItem(LS_ALBUM) || "[]");
-let selectedKelas = "VI-A", playerName = "", soundMuted = false, audioCtx = null, lbData = [], lbFilter = "ALL";
-let animalPhotoBlurred = true;
-
+let config = loadConfig(), unlockedAlbum = JSON.parse(localStorage.getItem(LS_ALBUM) || "[]"), selectedKelas = "VI-A", playerName = "", soundMuted = false, audioCtx = null, lbData = [], lbFilter = "ALL", animalPhotoBlurred = true;
 function loadConfig() {
   try {
     const saved = JSON.parse(localStorage.getItem(LS_CONFIG));
-    if (saved && saved.settings) {
-      return {
-        settings: Object.assign({}, DEFAULT_SETTINGS, saved.settings),
-        questions: saved.questions?.length ? saved.questions : DEFAULT_QUESTIONS.map(x => ({...x, opts:[...x.opts]})),
-        animals: saved.animals?.length ? saved.animals : DEFAULT_ANIMALS.map(x => ({...x}))
-      };
-    }
+    if (saved && saved.settings) return { settings: Object.assign({}, DEFAULT_SETTINGS, saved.settings), questions: saved.questions?.length ? saved.questions : DEFAULT_QUESTIONS.map(x=>({...x,opts:[...x.opts]})), animals: saved.animals?.length ? saved.animals : DEFAULT_ANIMALS.map(x=>({...x})) };
   } catch (e) {}
-  return {
-    settings: {...DEFAULT_SETTINGS},
-    questions: DEFAULT_QUESTIONS.map(x => ({...x, opts:[...x.opts]})),
-    animals: DEFAULT_ANIMALS.map(x => ({...x}))
-  };
+  return { settings: {...DEFAULT_SETTINGS}, questions: DEFAULT_QUESTIONS.map(x=>({...x,opts:[...x.opts]})), animals: DEFAULT_ANIMALS.map(x=>({...x})) };
 }
-
-function persistConfig() {
-  localStorage.setItem(LS_CONFIG, JSON.stringify(config));
-  updateHomeGuideNumbers();
-}
-
+function persistConfig() { localStorage.setItem(LS_CONFIG, JSON.stringify(config)); updateHomeGuideNumbers(); }
 function updateHomeGuideNumbers() {
   document.getElementById("lblGuidePts").textContent = `+${config.settings.ptsRight} poin`;
   document.getElementById("lblGuideStar").textContent = `+${config.settings.ptsStar} poin`;
   document.getElementById("lblGuidePen").textContent = `${config.settings.penaltySec} detik`;
 }
 updateHomeGuideNumbers();
-
-function formatMMSS(sec) {
-  const s = Math.max(0, Number(sec) || 0);
-  return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
-}
+function formatMMSS(sec) { const s = Math.max(0, Number(sec) || 0); return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
 function ensureAudio() {
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -364,13 +357,9 @@ function playTone(freq, dur, type = "sine", vol = 0.08, delay = 0) {
     if (!audioCtx) return;
     const t = audioCtx.currentTime + delay;
     const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t);
-    gain.gain.setValueAtTime(0.001, t);
-    gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(t); osc.stop(t + dur + 0.02);
+    osc.type = type; osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.001, t); gain.gain.exponentialRampToValueAtTime(vol, t + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + dur + 0.02);
   } catch (e) {}
 }
 const sfx = {
@@ -382,171 +371,95 @@ const sfx = {
   wrong: () => { playTone(300, 0.14, "sawtooth", 0.07, 0); playTone(210, 0.22, "sawtooth", 0.07, 0.13); },
   finish: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.16, "triangle", 0.08, i * 0.11)); }
 };
-function toggleMute() {
-  soundMuted = !soundMuted;
-  document.getElementById("btnMute").textContent = soundMuted ? "🔇" : "🔊";
-  if (!soundMuted) sfx.turn();
-}
+function toggleMute() { soundMuted = !soundMuted; document.getElementById("btnMute").textContent = soundMuted ? "🔇" : "🔊"; if (!soundMuted) sfx.turn(); }
 
-function applyBlurClassToImg(imgEl) {
-  if (!imgEl) return;
-  imgEl.style.filter = animalPhotoBlurred ? "blur(9px)" : "none";
-  imgEl.style.transform = animalPhotoBlurred ? "scale(1.06)" : "scale(1)";
+function attachFaceBlurMask(containerEl) {
+  if (!containerEl) return;
+  const img = containerEl.querySelector("img");
+  if (!img) { containerEl.querySelectorAll(".face-blur-mask").forEach(m => m.remove()); return; }
+  containerEl.style.position = "relative"; containerEl.style.overflow = "hidden";
+  let mask = containerEl.querySelector(":scope > .face-blur-mask");
+  if (!mask) { mask = document.createElement("div"); mask.className = "face-blur-mask"; containerEl.appendChild(mask); }
+  mask.classList.toggle("off", !animalPhotoBlurred);
 }
 function syncAnimalBlurUI() {
   const btn = document.getElementById("btnToggleAnimalBlur");
-  if (btn) {
-    btn.textContent = animalPhotoBlurred ? "🙈 Blur Foto: ON" : "👁️ Blur Foto: OFF";
-    btn.classList.toggle("active", animalPhotoBlurred);
-  }
-  document.querySelectorAll("#animalMedia img, #albumGrid img, #editorSatwaList img").forEach(applyBlurClassToImg);
+  if (btn) { btn.textContent = animalPhotoBlurred ? "🙈 Blur Muka: ON" : "👁️ Blur Muka: OFF"; btn.classList.toggle("active", animalPhotoBlurred); }
+  document.querySelectorAll("#animalMedia .animal-photo-frame, #albumGrid .album-thumb, #editorSatwaList .photo-preview-box").forEach(attachFaceBlurMask);
 }
-function toggleAnimalBlur() {
-  animalPhotoBlurred = !animalPhotoBlurred;
-  syncAnimalBlurUI();
-}
+function toggleAnimalBlur() { animalPhotoBlurred = !animalPhotoBlurred; syncAnimalBlurUI(); }
 
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
-  if (id === "screenGame") {
-    resizeGameCanvas();
-    setTimeout(resizeGameCanvas, 60);
-  }
+  if (id === "screenGame") { resizeGameCanvas(); setTimeout(resizeGameCanvas, 60); }
 }
-function selectKelas(k) {
-  selectedKelas = k;
-  document.querySelectorAll(".kelas-btn").forEach(b => b.classList.toggle("active", b.dataset.kelas === k));
-}
-function toggleFullscreen() {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-  else document.exitFullscreen?.().catch(() => {});
-}
-function setBanner(msg, isAlert = false) {
-  const el = document.getElementById("statusBanner");
-  el.textContent = msg;
-  el.classList.toggle("alert", isAlert);
-}
+function selectKelas(k) { selectedKelas = k; document.querySelectorAll(".kelas-btn").forEach(b => b.classList.toggle("active", b.dataset.kelas === k)); }
+function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
+function setBanner(msg, isAlert = false) { const el = document.getElementById("statusBanner"); el.textContent = msg; el.classList.toggle("alert", isAlert); }
 
 const COLS = 17, ROWS = 13;
 let TILE = 34, canvas, ctx, animId = null, lastFrameTime = 0, timerInterval = null;
-let gameState = {
-  running: false, paused: false, ended: false,
-  score: 0, stars: 0, correct: 0, timeLeft: 120,
-  moveAccum: 0, moveInterval: 0.175,
-  dir: { x: 1, y: 0 }, nextDir: { x: 1, y: 0 },
-  snake: [{ x: 4, y: 6 }], trail: [{ x: 4, y: 6 }],
-  wagons: 0, questionPool: [], qIndex: 0,
-  magnifier: null, rocks: [], starItem: null,
-  currentQuestion: null, lastAnimal: null, pendingAnimalModal: false,
-  rockFlashTimer: 0, savedToDb: false
-};
+let gameState = { running: false, paused: false, ended: false, score: 0, stars: 0, correct: 0, timeLeft: 120, moveAccum: 0, moveInterval: 0.175, dir: { x: 1, y: 0 }, nextDir: { x: 1, y: 0 }, snake: [{ x: 4, y: 6 }], wagons: 0, questionPool: [], qIndex: 0, magnifier: null, rocks: [], starItem: null, currentQuestion: null, lastAnimal: null, pendingAnimalModal: false, rockFlashTimer: 0 };
 
 function resizeGameCanvas() {
-  canvas = document.getElementById("gameCanvas");
-  if (!canvas) return;
-  ctx = canvas.getContext("2d");
+  canvas = document.getElementById("gameCanvas"); if (!canvas) return; ctx = canvas.getContext("2d");
   const wrap = document.getElementById("arenaWrap"), frame = document.getElementById("canvasFrame");
   if (!wrap || !frame) return;
   const availW = Math.max(240, wrap.clientWidth - 8), availH = Math.max(180, wrap.clientHeight - 8);
   TILE = Math.max(18, Math.floor(Math.min(availW / COLS, availH / ROWS)));
-  const w = TILE * COLS, h = TILE * ROWS;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = TILE * COLS, h = TILE * ROWS, dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-  canvas.style.width = w + "px"; canvas.style.height = h + "px";
-  frame.style.width = (w + 8) + "px"; frame.style.height = (h + 8) + "px";
+  canvas.style.width = w + "px"; canvas.style.height = h + "px"; frame.style.width = (w + 8) + "px"; frame.style.height = (h + 8) + "px";
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-window.addEventListener("resize", () => {
-  if (document.getElementById("screenGame").classList.contains("active")) resizeGameCanvas();
-});
+window.addEventListener("resize", () => { if (document.getElementById("screenGame").classList.contains("active")) resizeGameCanvas(); });
 
 function startGame() {
-  const inp = document.getElementById("inputName");
-  playerName = (inp.value || "").trim();
+  const inp = document.getElementById("inputName"); playerName = (inp.value || "").trim();
   if (!playerName) { document.getElementById("homeWarn").classList.add("show"); inp.focus(); return; }
-  document.getElementById("homeWarn").classList.remove("show");
-  ensureAudio();
-  const s = config.settings;
-  const pool = [...config.questions].sort(() => Math.random() - 0.5).slice(0, Math.min(s.questionCount, config.questions.length));
-  gameState = {
-    running: true, paused: false, ended: false,
-    score: 0, stars: 0, correct: 0, timeLeft: Number(s.duration) || 120,
-    moveAccum: 0, moveInterval: 0.175,
-    dir: { x: 1, y: 0 }, nextDir: { x: 1, y: 0 },
-    snake: [{ x: 4, y: 6 }], trail: [{ x: 4, y: 6 }],
-    wagons: 0, questionPool: pool, qIndex: 0,
-    magnifier: null, rocks: [], starItem: null,
-    currentQuestion: null, lastAnimal: null, pendingAnimalModal: false,
-    rockFlashTimer: 0, savedToDb: false
-  };
+  document.getElementById("homeWarn").classList.remove("show"); ensureAudio();
+  const s = config.settings, pool = [...config.questions].sort(() => Math.random() - 0.5).slice(0, Math.min(s.questionCount, config.questions.length));
+  gameState = { running: true, paused: false, ended: false, score: 0, stars: 0, correct: 0, timeLeft: Number(s.duration) || 120, moveAccum: 0, moveInterval: 0.175, dir: { x: 1, y: 0 }, nextDir: { x: 1, y: 0 }, snake: [{ x: 4, y: 6 }], wagons: 0, questionPool: pool, qIndex: 0, magnifier: null, rocks: [], starItem: null, currentQuestion: null, lastAnimal: null, pendingAnimalModal: false, rockFlashTimer: 0 };
   spawnMagnifier(); spawnStar(); spawnRocks(3);
-  document.getElementById("hudName").textContent = playerName;
-  document.getElementById("hudKelas").textContent = selectedKelas;
-  updateHUD();
-  setBanner("Arahkan jip ke kaca pembesar 🔍 untuk menjawab soal IPAS!");
-  showScreen("screenGame");
-  startTimerLoop();
-  if (animId) cancelAnimationFrame(animId);
-  lastFrameTime = performance.now();
-  animId = requestAnimationFrame(gameLoop);
+  document.getElementById("hudName").textContent = playerName; document.getElementById("hudKelas").textContent = selectedKelas;
+  updateHUD(); setBanner("Arahkan jip ke kaca pembesar 🔍 untuk menjawab soal IPAS!");
+  showScreen("screenGame"); startTimerLoop();
+  if (animId) cancelAnimationFrame(animId); lastFrameTime = performance.now(); animId = requestAnimationFrame(gameLoop);
 }
-
-function goHomeConfirm() {
-  stopGameLoops();
-  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("show"));
-  showScreen("screenHome");
-}
-function stopGameLoops() {
-  gameState.running = false;
-  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-  if (animId) { cancelAnimationFrame(animId); animId = null; }
-}
-function startTimerLoop() {
-  if (timerInterval) clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    if (!gameState.running || gameState.paused || gameState.ended) return;
-    gameState.timeLeft = Math.max(0, gameState.timeLeft - 1);
-    updateHUD();
-    if (gameState.timeLeft <= 0) finishGame("time");
-  }, 1000);
-}
+function goHomeConfirm() { stopGameLoops(); document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("show")); showScreen("screenHome"); }
+function stopGameLoops() { gameState.running = false; if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } if (animId) { cancelAnimationFrame(animId); animId = null; } }
+function startTimerLoop() { if (timerInterval) clearInterval(timerInterval); timerInterval = setInterval(() => { if (!gameState.running || gameState.paused || gameState.ended) return; gameState.timeLeft = Math.max(0, gameState.timeLeft - 1); updateHUD(); if (gameState.timeLeft <= 0) finishGame("time"); }, 1000); }
 function updateHUD() {
   const totalQ = Math.max(1, gameState.questionPool.length);
-  document.getElementById("hudScore").textContent = gameState.score;
-  document.getElementById("hudProgress").textContent = `${gameState.correct}/${totalQ}`;
-  document.getElementById("hudTimer").textContent = formatMMSS(gameState.timeLeft);
-  document.getElementById("hudStarText").textContent = `⭐ ${gameState.stars}`;
+  document.getElementById("hudScore").textContent = gameState.score; document.getElementById("hudProgress").textContent = `${gameState.correct}/${totalQ}`;
+  document.getElementById("hudTimer").textContent = formatMMSS(gameState.timeLeft); document.getElementById("hudStarText").textContent = `⭐ ${gameState.stars}`;
   document.getElementById("hudTimerBox").classList.toggle("low", gameState.timeLeft <= 15);
-  const qTimer = document.getElementById("quizTimerInline");
-  if (qTimer) qTimer.textContent = `⏸️ Waktu dijeda • Sisa: ${formatMMSS(gameState.timeLeft)}`;
+  const qTimer = document.getElementById("quizTimerInline"); if (qTimer) qTimer.textContent = `⏸️ Waktu dijeda • Sisa: ${formatMMSS(gameState.timeLeft)}`;
 }
+
 function spawnMagnifier() {
-  const occupied = new Set([...gameState.snake.map(p => `${p.x},${p.y}`), ...gameState.rocks.map(p => `${p.x},${p.y}`)]);
-  if (gameState.starItem) occupied.add(`${gameState.starItem.x},${gameState.starItem.y}`);
-  const free = [];
-  for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) if (!occupied.has(`${x},${y}`)) free.push({ x, y });
+  const occ = new Set([...gameState.snake.map(p => `${p.x},${p.y}`), ...gameState.rocks.map(p => `${p.x},${p.y}`)]);
+  if (gameState.starItem) occ.add(`${gameState.starItem.x},${gameState.starItem.y}`);
+  const free = []; for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) if (!occ.has(`${x},${y}`)) free.push({ x, y });
   gameState.magnifier = free[Math.floor(Math.random() * free.length)] || { x: 12, y: 6 };
 }
 function spawnStar() {
-  const occupied = new Set([...gameState.snake.map(p => `${p.x},${p.y}`), ...gameState.rocks.map(p => `${p.x},${p.y}`)]);
-  if (gameState.magnifier) occupied.add(`${gameState.magnifier.x},${gameState.magnifier.y}`);
-  const free = [];
-  for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) if (!occupied.has(`${x},${y}`)) free.push({ x, y });
+  const occ = new Set([...gameState.snake.map(p => `${p.x},${p.y}`), ...gameState.rocks.map(p => `${p.x},${p.y}`)]);
+  if (gameState.magnifier) occ.add(`${gameState.magnifier.x},${gameState.magnifier.y}`);
+  const free = []; for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) if (!occ.has(`${x},${y}`)) free.push({ x, y });
   gameState.starItem = free[Math.floor(Math.random() * free.length)] || { x: 8, y: 4 };
 }
 function spawnRocks(count) {
-  gameState.rocks = [];
-  const safe = new Set(["4,6", "5,6", "6,6", "3,6"]);
+  gameState.rocks = []; const safe = new Set(["4,6", "5,6", "6,6", "3,6"]);
   if (gameState.magnifier) safe.add(`${gameState.magnifier.x},${gameState.magnifier.y}`);
   if (gameState.starItem) safe.add(`${gameState.starItem.x},${gameState.starItem.y}`);
   for (let i = 0; i < count; i++) {
-    let tries = 0, pos = null;
+    let tries = 0;
     while (tries++ < 80) {
       const x = 1 + Math.floor(Math.random() * (COLS - 2)), y = 1 + Math.floor(Math.random() * (ROWS - 2)), k = `${x},${y}`;
-      if (!safe.has(k) && !gameState.rocks.some(r => r.x === x && r.y === y)) { pos = { x, y }; safe.add(k); break; }
+      if (!safe.has(k) && !gameState.rocks.some(r => r.x === x && r.y === y)) { gameState.rocks.push({ x, y }); safe.add(k); break; }
     }
-    if (pos) gameState.rocks.push(pos);
   }
 }
 function setDir(x, y) {
@@ -564,154 +477,72 @@ window.addEventListener("keydown", e => {
   else if (k === "arrowright" || k === "d") { e.preventDefault(); setDir(1, 0); }
 });
 let touchStartX = 0, touchStartY = 0;
-document.addEventListener("touchstart", e => {
-  if (!document.getElementById("screenGame").classList.contains("active")) return;
-  const t = e.touches[0]; touchStartX = t.clientX; touchStartY = t.clientY;
-}, { passive: true });
-document.addEventListener("touchend", e => {
-  if (!document.getElementById("screenGame").classList.contains("active")) return;
-  const t = e.changedTouches[0], dx = t.clientX - touchStartX, dy = t.clientY - touchStartY;
-  if (Math.hypot(dx, dy) < 24) return;
-  if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
-  else setDir(0, dy > 0 ? 1 : -1);
-}, { passive: true });
+document.addEventListener("touchstart", e => { if (!document.getElementById("screenGame").classList.contains("active")) return; const t = e.touches[0]; touchStartX = t.clientX; touchStartY = t.clientY; }, { passive: true });
+document.addEventListener("touchend", e => { if (!document.getElementById("screenGame").classList.contains("active")) return; const t = e.changedTouches[0], dx = t.clientX - touchStartX, dy = t.clientY - touchStartY; if (Math.hypot(dx, dy) < 24) return; if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0); else setDir(0, dy > 0 ? 1 : -1); }, { passive: true });
 
 function gameLoop(now) {
   if (!gameState.running) return;
-  const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-  lastFrameTime = now;
+  const dt = Math.min(0.05, (now - lastFrameTime) / 1000); lastFrameTime = now;
   if (gameState.rockFlashTimer > 0) gameState.rockFlashTimer = Math.max(0, gameState.rockFlashTimer - dt);
-  if (!gameState.paused && !gameState.ended) {
-    gameState.moveAccum += dt;
-    if (gameState.moveAccum >= gameState.moveInterval) { gameState.moveAccum = 0; stepSnake(); }
-  }
-  drawGame(now / 1000);
-  animId = requestAnimationFrame(gameLoop);
+  if (!gameState.paused && !gameState.ended) { gameState.moveAccum += dt; if (gameState.moveAccum >= gameState.moveInterval) { gameState.moveAccum = 0; stepSnake(); } }
+  drawGame(now / 1000); animId = requestAnimationFrame(gameLoop);
 }
 function stepSnake() {
   gameState.dir = { ...gameState.nextDir };
-  const head = gameState.snake[0];
-  const nx = head.x + gameState.dir.x, ny = head.y + gameState.dir.y;
-  if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) {
-    sfx.rock();
-    gameState.timeLeft = Math.max(0, gameState.timeLeft - Number(config.settings.penaltySec || 5));
-    gameState.rockFlashTimer = 0.65;
-    triggerShake();
-    setBanner(`💥 Menabrak batas! -${config.settings.penaltySec} detik.`, true);
-    updateHUD();
-    if (gameState.timeLeft <= 0) finishGame("time");
-    else { gameState.snake = [{ x: 4, y: 6 }]; gameState.trail = [{ x: 4, y: 6 }]; gameState.dir = { x: 1, y: 0 }; gameState.nextDir = { x: 1, y: 0 }; }
+  const head = gameState.snake[0], nx = head.x + gameState.dir.x, ny = head.y + gameState.dir.y;
+  if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS || gameState.rocks.some(r => r.x === nx && r.y === ny)) {
+    sfx.rock(); gameState.timeLeft = Math.max(0, gameState.timeLeft - Number(config.settings.penaltySec || 5)); gameState.rockFlashTimer = 0.65;
+    const f = document.getElementById("canvasFrame"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+    setBanner(`🪨 Menabrak batu/batas! -${config.settings.penaltySec} detik.`, true); updateHUD();
+    if (gameState.timeLeft <= 0) finishGame("time"); else { gameState.snake = [{ x: 4, y: 6 }]; gameState.wagons = 0; gameState.dir = { x: 1, y: 0 }; gameState.nextDir = { x: 1, y: 0 }; }
     return;
   }
-  if (gameState.rocks.some(r => r.x === nx && r.y === ny)) {
-    sfx.rock();
-    gameState.timeLeft = Math.max(0, gameState.timeLeft - Number(config.settings.penaltySec || 5));
-    gameState.rockFlashTimer = 0.65;
-    triggerShake();
-    setBanner(`🪨 Menabrak batu retak! Jip berhenti & -${config.settings.penaltySec} detik.`, true);
-    updateHUD();
-    if (gameState.timeLeft <= 0) finishGame("time");
-    else { gameState.snake = [gameState.snake[0]]; gameState.trail = [gameState.snake[0]]; gameState.wagons = 0; }
-    return;
-  }
-  const newHead = { x: nx, y: ny };
-  const nextSnake = [newHead, ...gameState.snake];
-  const targetLen = 1 + gameState.wagons;
-  while (nextSnake.length > targetLen) nextSnake.pop();
+  const nextSnake = [{ x: nx, y: ny }, ...gameState.snake];
+  while (nextSnake.length > 1 + gameState.wagons) nextSnake.pop();
   gameState.snake = nextSnake;
-  gameState.trail.unshift({ ...newHead });
-  if (gameState.trail.length > 180) gameState.trail.pop();
-  if (gameState.starItem && nx === gameState.starItem.x && ny === gameState.starItem.y) {
-    sfx.star();
-    gameState.stars += 1;
-    gameState.score += Number(config.settings.ptsStar || 10);
-    setBanner(`⭐ Dapat bintang! +${config.settings.ptsStar} poin`, false);
-    spawnStar(); updateHUD();
-  }
-  if (gameState.magnifier && nx === gameState.magnifier.x && ny === gameState.magnifier.y) {
-    sfx.quizOpen(); openQuizModal();
-  }
-}
-function triggerShake() {
-  const f = document.getElementById("canvasFrame");
-  f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+  if (gameState.starItem && nx === gameState.starItem.x && ny === gameState.starItem.y) { sfx.star(); gameState.stars += 1; gameState.score += Number(config.settings.ptsStar || 10); setBanner(`⭐ Dapat bintang! +${config.settings.ptsStar} poin`); spawnStar(); updateHUD(); }
+  if (gameState.magnifier && nx === gameState.magnifier.x && ny === gameState.magnifier.y) { sfx.quizOpen(); openQuizModal(); }
 }
 
 function drawGame(timeSec) {
-  if (!ctx) return;
-  const w = TILE * COLS, h = TILE * ROWS;
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-    ctx.fillStyle = (x + y) % 2 === 0 ? "#a5d892" : "#96cc84";
-    ctx.fillRect(x * TILE, y * TILE, TILE, TILE);
-  }
-  ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1;
-  for (let x = 0; x <= COLS; x++) { ctx.beginPath(); ctx.moveTo(x * TILE, 0); ctx.lineTo(x * TILE, h); ctx.stroke(); }
-  for (let y = 0; y <= ROWS; y++) { ctx.beginPath(); ctx.moveTo(0, y * TILE); ctx.lineTo(w, y * TILE); ctx.stroke(); }
-
+  if (!ctx) return; const w = TILE * COLS, h = TILE * ROWS;
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { ctx.fillStyle = (x + y) % 2 === 0 ? "#a5d892" : "#96cc84"; ctx.fillRect(x * TILE, y * TILE, TILE, TILE); }
   gameState.rocks.forEach(r => {
     const cx = (r.x + 0.5) * TILE, cy = (r.y + 0.5) * TILE, rad = TILE * 0.39;
-    ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.beginPath(); ctx.ellipse(cx, cy + rad * 0.68, rad * 0.92, rad * 0.32, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = gameState.rockFlashTimer > 0 ? "#e85d5d" : "#7d858c";
-    ctx.strokeStyle = "#484f54"; ctx.lineWidth = 2;
+    ctx.fillStyle = gameState.rockFlashTimer > 0 ? "#e85d5d" : "#7d858c"; ctx.strokeStyle = "#484f54"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(cx - rad * 0.85, cy + rad * 0.45); ctx.lineTo(cx - rad * 0.65, cy - rad * 0.55); ctx.lineTo(cx + rad * 0.05, cy - rad * 0.88); ctx.lineTo(cx + rad * 0.78, cy - rad * 0.35); ctx.lineTo(cx + rad * 0.88, cy + rad * 0.52); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = "#343a3e"; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(cx - rad * 0.25, cy - rad * 0.68); ctx.lineTo(cx + rad * 0.05, cy - rad * 0.05); ctx.lineTo(cx - rad * 0.22, cy + rad * 0.42); ctx.moveTo(cx + rad * 0.05, cy - rad * 0.05); ctx.lineTo(cx + rad * 0.52, cy + rad * 0.18); ctx.stroke();
   });
-
   if (gameState.starItem) {
     const cx = (gameState.starItem.x + 0.5) * TILE, cy = (gameState.starItem.y + 0.5) * TILE + Math.sin(timeSec * 5) * 2.5;
-    drawStarShape(ctx, cx, cy, 5, TILE * 0.36, TILE * 0.17, "#ffd43b", "#b67b00");
+    ctx.fillStyle = "#ffd43b"; ctx.beginPath(); ctx.arc(cx, cy, TILE * 0.28, 0, Math.PI * 2); ctx.fill();
   }
   if (gameState.magnifier) {
     const cx = (gameState.magnifier.x + 0.5) * TILE, cy = (gameState.magnifier.y + 0.5) * TILE + Math.sin(timeSec * 4) * 2;
-    ctx.fillStyle = "rgba(255,246,195,0.6)"; ctx.beginPath(); ctx.arc(cx, cy, TILE * 0.45, 0, Math.PI * 2); ctx.fill();
     ctx.font = `${Math.round(TILE * 0.68)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🔍", cx, cy + 1);
   }
   for (let i = gameState.snake.length - 1; i >= 1; i--) {
     const seg = gameState.snake[i], cx = (seg.x + 0.5) * TILE, cy = (seg.y + 0.5) * TILE;
-    ctx.fillStyle = "#f7c948"; ctx.strokeStyle = "#7a5200"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(cx - TILE * 0.34, cy - TILE * 0.34, TILE * 0.68, TILE * 0.68, 8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#5c3d00"; ctx.font = `bold ${Math.max(10, Math.round(TILE * 0.34))}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(i), cx, cy + 1);
+    ctx.fillStyle = "#f7c948"; ctx.strokeStyle = "#7a5200"; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(cx - TILE * 0.34, cy - TILE * 0.34, TILE * 0.68, TILE * 0.68, 8); ctx.fill(); ctx.stroke();
   }
   const head = gameState.snake[0], hcx = (head.x + 0.5) * TILE, hcy = (head.y + 0.5) * TILE;
-  let angle = 0;
-  if (gameState.dir.x === 1) angle = 0; else if (gameState.dir.x === -1) angle = Math.PI; else if (gameState.dir.y === 1) angle = Math.PI / 2; else if (gameState.dir.y === -1) angle = -Math.PI / 2;
+  let angle = gameState.dir.x === -1 ? Math.PI : gameState.dir.y === 1 ? Math.PI / 2 : gameState.dir.y === -1 ? -Math.PI / 2 : 0;
   ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(angle);
   const bw = TILE * 0.92, bh = TILE * 0.68;
-  ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.beginPath(); ctx.roundRect(-bw / 2 + 2, -bh / 2 + 3, bw, bh, 8); ctx.fill();
-  ctx.fillStyle = "#1b2631";
-  [[-bw*0.3,-bh*0.58],[bw*0.24,-bh*0.58],[-bw*0.3,bh*0.42],[bw*0.24,bh*0.42]].forEach(([wx,wy]) => { ctx.beginPath(); ctx.roundRect(wx, wy, TILE*0.22, TILE*0.16, 3); ctx.fill(); });
-  ctx.fillStyle = "#ff9f1a"; ctx.strokeStyle = "#5d3a00"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 8); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#ffeaa7"; ctx.beginPath(); ctx.roundRect(-bw * 0.28, -bh * 0.32, bw * 0.42, bh * 0.64, 4); ctx.fill();
-  ctx.fillStyle = "#fff59d"; ctx.beginPath(); ctx.arc(bw * 0.43, -bh * 0.24, TILE * 0.08, 0, Math.PI * 2); ctx.arc(bw * 0.43, bh * 0.24, TILE * 0.08, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#ff9f1a"; ctx.strokeStyle = "#5d3a00"; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 8); ctx.fill(); ctx.stroke();
   ctx.restore();
-}
-function drawStarShape(c, cx, cy, spikes, outerR, innerR, fill, stroke) {
-  let rot = Math.PI / 2 * 3; const step = Math.PI / spikes;
-  c.beginPath(); c.moveTo(cx, cy - outerR);
-  for (let i = 0; i < spikes; i++) {
-    c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR); rot += step;
-    c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR); rot += step;
-  }
-  c.closePath(); c.fillStyle = fill; c.fill(); c.lineWidth = 2; c.strokeStyle = stroke; c.stroke();
 }
 
 function openQuizModal() {
   gameState.paused = true; updateHUD();
-  const pool = gameState.questionPool;
-  const qObj = pool[gameState.qIndex % pool.length];
+  const qObj = gameState.questionPool[gameState.qIndex % gameState.questionPool.length];
   gameState.qIndex += 1; gameState.currentQuestion = qObj;
-  document.getElementById("quizCat").textContent = qObj.cat || "IPAS";
-  document.getElementById("quizReward").textContent = `Benar: +${config.settings.ptsRight} & +1 Gerbong`;
+  document.getElementById("quizCat").textContent = qObj.cat || "IPAS"; document.getElementById("quizReward").textContent = `Benar: +${config.settings.ptsRight} & +1 Gerbong`;
   document.getElementById("quizQuestion").textContent = qObj.q;
   const fb = document.getElementById("quizFeedback"); fb.className = "feedback-box"; fb.textContent = "";
-  const btnAfter = document.getElementById("btnAfterQuiz"); btnAfter.style.display = "none";
+  document.getElementById("btnAfterQuiz").style.display = "none";
   const optsEl = document.getElementById("quizOptions"); optsEl.innerHTML = "";
   ["A", "B", "C", "D"].forEach((ltr, idx) => {
-    const val = (qObj.opts && qObj.opts[idx]) || "-";
-    const b = document.createElement("button"); b.className = "opt-btn";
-    b.innerHTML = `<span class="opt-letter">${ltr}</span><span>${val}</span>`;
+    const b = document.createElement("button"); b.className = "opt-btn"; b.innerHTML = `<span class="opt-letter">${ltr}</span><span>${(qObj.opts && qObj.opts[idx]) || "-"}</span>`;
     b.onclick = () => answerQuiz(idx, b); optsEl.appendChild(b);
   });
   document.getElementById("modalQuiz").classList.add("show");
@@ -720,244 +551,130 @@ function answerQuiz(idx, btnEl) {
   document.querySelectorAll("#quizOptions .opt-btn").forEach(b => b.disabled = true);
   const qObj = gameState.currentQuestion, isRight = idx === Number(qObj.ans), fb = document.getElementById("quizFeedback"), btnAfter = document.getElementById("btnAfterQuiz");
   if (isRight) {
-    sfx.correct(); btnEl.classList.add("correct");
-    gameState.correct += 1; gameState.wagons += 1; gameState.score += Number(config.settings.ptsRight || 150);
-    const animal = config.animals[(gameState.correct - 1) % config.animals.length];
-    gameState.lastAnimal = animal; gameState.pendingAnimalModal = true;
+    sfx.correct(); btnEl.classList.add("correct"); gameState.correct += 1; gameState.wagons += 1; gameState.score += Number(config.settings.ptsRight || 150);
+    const animal = config.animals[(gameState.correct - 1) % config.animals.length]; gameState.lastAnimal = animal; gameState.pendingAnimalModal = true;
     if (!unlockedAlbum.includes(animal.id)) { unlockedAlbum.push(animal.id); localStorage.setItem(LS_ALBUM, JSON.stringify(unlockedAlbum)); }
-    fb.className = "feedback-box show ok";
-    fb.textContent = `${PRAISE_CORRECT[gameState.correct % PRAISE_CORRECT.length]} (+${config.settings.ptsRight} poin) ${qObj.exp || ""}`;
-    btnAfter.textContent = "Lihat Kartu Satwa! 🐾";
+    fb.className = "feedback-box show ok"; fb.textContent = `${PRAISE_CORRECT[gameState.correct % PRAISE_CORRECT.length]} ${qObj.exp || ""}`; btnAfter.textContent = "Lihat Kartu Satwa! 🐾";
   } else {
-    sfx.wrong(); btnEl.classList.add("wrong");
-    const ansBtn = document.querySelectorAll("#quizOptions .opt-btn")[Number(qObj.ans)]; if (ansBtn) ansBtn.classList.add("correct");
-    gameState.pendingAnimalModal = false;
-    fb.className = "feedback-box show no";
-    fb.textContent = `${PRAISE_WRONG[gameState.qIndex % PRAISE_WRONG.length]} ${qObj.exp || ""}`;
-    btnAfter.textContent = "Lanjutkan Bermain →";
+    sfx.wrong(); btnEl.classList.add("wrong"); const ansBtn = document.querySelectorAll("#quizOptions .opt-btn")[Number(qObj.ans)]; if (ansBtn) ansBtn.classList.add("correct");
+    gameState.pendingAnimalModal = false; fb.className = "feedback-box show no"; fb.textContent = `${PRAISE_WRONG[gameState.qIndex % PRAISE_WRONG.length]} ${qObj.exp || ""}`; btnAfter.textContent = "Lanjutkan Bermain →";
   }
   btnAfter.style.display = "block"; updateHUD();
 }
 function afterQuizAction() {
-  document.getElementById("modalQuiz").classList.remove("show");
-  spawnMagnifier();
+  document.getElementById("modalQuiz").classList.remove("show"); spawnMagnifier();
   if (gameState.pendingAnimalModal && gameState.lastAnimal) { gameState.pendingAnimalModal = false; showAnimalCard(gameState.lastAnimal, true); }
-  else { gameState.paused = false; setBanner("Ayo cari kaca pembesar 🔍 berikutnya!", false); }
+  else { gameState.paused = false; setBanner("Ayo cari kaca pembesar 🔍 berikutnya!"); }
 }
 function showAnimalCard(animal, isGameplay) {
   document.getElementById("animalTimerBadge").style.display = isGameplay ? "inline-block" : "none";
-  const media = document.getElementById("animalMedia");
-  media.innerHTML = animal.img
-    ? `<div class="animal-photo-frame"><img class="animal-photo" src="${animal.img}" alt="${animal.name}" onerror="this.parentElement.outerHTML='<div class=animal-name-big>${animal.emoji || "🐾"}</div>'"/></div>`
-    : `<div class="animal-name-big">${animal.emoji || "🐾"}</div>`;
-  document.getElementById("animalName").textContent = animal.name;
-  document.getElementById("animalOrigin").textContent = animal.origin || "NUSANTARA";
-  document.getElementById("animalEmoji").textContent = animal.emoji || "🐾";
-  document.getElementById("animalIntroTitle").textContent = animal.introTitle || `Kenalan dengan ${animal.name} yuk!`;
-  document.getElementById("animalIntro").textContent = animal.intro || "";
-  document.getElementById("animalFact").textContent = animal.fact || "";
-  syncAnimalBlurUI();
-  document.getElementById("modalAnimal").classList.add("show");
+  document.getElementById("animalMedia").innerHTML = animal.img ? `<div class="animal-photo-frame"><img class="animal-photo" src="${animal.img}" alt="${animal.name}" onerror="this.parentElement.outerHTML='<div class=animal-name-big>${animal.emoji || "🐾"}</div>'"/></div>` : `<div class="animal-name-big">${animal.emoji || "🐾"}</div>`;
+  document.getElementById("animalName").textContent = animal.name; document.getElementById("animalOrigin").textContent = animal.origin || "NUSANTARA";
+  document.getElementById("animalEmoji").textContent = animal.emoji || "🐾"; document.getElementById("animalIntroTitle").textContent = animal.introTitle || `Kenalan dengan ${animal.name} yuk!`;
+  document.getElementById("animalIntro").textContent = animal.intro || ""; document.getElementById("animalFact").textContent = animal.fact || "";
+  syncAnimalBlurUI(); document.getElementById("modalAnimal").classList.add("show");
 }
 function closeAnimalModal() {
   document.getElementById("modalAnimal").classList.remove("show");
   if (!gameState.running || gameState.ended) return;
   const totalQ = Math.min(config.settings.questionCount, gameState.questionPool.length);
-  if (gameState.correct >= totalQ) finishGame("complete");
-  else { gameState.paused = false; setBanner(`🎉 Satwa ditemukan! (${gameState.correct}/${totalQ})`, false); }
+  if (gameState.correct >= totalQ) finishGame("complete"); else { gameState.paused = false; setBanner(`🎉 Satwa ditemukan! (${gameState.correct}/${totalQ})`); }
 }
 function finishGame(reason) {
-  if (gameState.ended) return;
-  gameState.ended = true; stopGameLoops(); sfx.finish();
-  document.getElementById("modalQuiz").classList.remove("show");
-  document.getElementById("modalAnimal").classList.remove("show");
+  if (gameState.ended) return; gameState.ended = true; stopGameLoops(); sfx.finish();
+  document.getElementById("modalQuiz").classList.remove("show"); document.getElementById("modalAnimal").classList.remove("show");
   const totalQ = Math.max(1, gameState.questionPool.length), ratio = gameState.correct / totalQ;
   const banner = document.getElementById("resultBanner"), pill = document.getElementById("resultBadgePill"), icon = document.getElementById("resultHeroIcon"), heading = document.getElementById("resultHeading"), praise = document.getElementById("resultPraise");
   banner.className = "result-banner"; praise.className = "result-msg-card";
-  if (reason === "complete" && ratio >= 0.7) {
-    banner.classList.add("high-rank"); praise.classList.add("high-rank"); pill.textContent = "MISI SELESAI • JUARA"; icon.textContent = "🏆"; heading.textContent = "Yeay, Selamat!";
-    praise.textContent = "Yeay, selamat!! Keren banget, semua satwa berhasil kamu temukan!";
-  } else if (reason === "time") {
-    banner.classList.add("time-out"); praise.classList.add("time-out"); pill.textContent = "WAKTU HABIS"; icon.textContent = "⏰"; heading.textContent = "Waktu Selesai!";
-    praise.textContent = ratio >= 0.5 ? "Bagus banget! Waktunya habis, tapi hasilmu sudah mantap!" : "Semangat ya! Coba lagi dan hindari batu retak supaya waktumu lebih panjang!";
-  } else {
-    banner.classList.add("low-rank"); praise.classList.add("low-rank"); pill.textContent = "PETUALANGAN SELESAI"; icon.textContent = "🌟"; heading.textContent = "Hebat, Terus Latihan!";
-    praise.textContent = "Kerja bagus! Setiap putaran bikin kamu makin hafal satwa Nusantara.";
-  }
+  if (reason === "complete" && ratio >= 0.7) { banner.classList.add("high-rank"); praise.classList.add("high-rank"); pill.textContent = "MISI SELESAI • JUARA"; icon.textContent = "🏆"; heading.textContent = "Yeay, Selamat!"; praise.textContent = "Semua satwa berhasil kamu temukan!"; }
+  else if (reason === "time") { banner.classList.add("time-out"); praise.classList.add("time-out"); pill.textContent = "WAKTU HABIS"; icon.textContent = "⏰"; heading.textContent = "Waktu Selesai!"; praise.textContent = "Semangat terus ya! Coba lagi untuk hasil lebih tinggi."; }
+  else { banner.classList.add("low-rank"); praise.classList.add("low-rank"); pill.textContent = "PETUALANGAN SELESAI"; icon.textContent = "🌟"; heading.textContent = "Hebat!"; praise.textContent = "Kerja bagus!"; }
   document.getElementById("resultIdentity").textContent = `${playerName} • ${selectedKelas}`;
-  document.getElementById("resScore").textContent = gameState.score;
-  document.getElementById("resCorrect").textContent = `${gameState.correct}/${totalQ}`;
-  document.getElementById("resStars").textContent = gameState.stars;
-  document.getElementById("resAnimals").textContent = unlockedAlbum.length;
+  document.getElementById("resScore").textContent = gameState.score; document.getElementById("resCorrect").textContent = `${gameState.correct}/${totalQ}`;
+  document.getElementById("resStars").textContent = gameState.stars; document.getElementById("resAnimals").textContent = unlockedAlbum.length;
   document.getElementById("modalResult").classList.add("show");
   saveScoreToFirebase({ name: playerName, kelas: selectedKelas, score: gameState.score, correct: gameState.correct, stars: gameState.stars, animals: unlockedAlbum.length, timeLeft: gameState.timeLeft, timestamp: Date.now() });
 }
 
 function openAlbum() {
   if (gameState.running && !gameState.ended) gameState.paused = true;
-  const grid = document.getElementById("albumGrid"); grid.innerHTML = "";
-  document.getElementById("albumCount").textContent = `${unlockedAlbum.length}/${config.animals.length}`;
+  const grid = document.getElementById("albumGrid"); grid.innerHTML = ""; document.getElementById("albumCount").textContent = `${unlockedAlbum.length}/${config.animals.length}`;
   config.animals.forEach((a, idx) => {
     const isUnlocked = unlockedAlbum.includes(a.id), div = document.createElement("div");
     div.className = "album-item" + (isUnlocked ? " unlocked" : "");
-    const thumbHtml = isUnlocked ? (a.img ? `<img src="${a.img}" alt="${a.name}" onerror="this.outerHTML='<span>${a.emoji || "🐾"}</span>'"/>` : `<span>${a.emoji || "🐾"}</span>`) : "?";
-    div.innerHTML = `<span class="album-num">#${idx + 1}</span>${isUnlocked ? '<span class="album-check">✓</span>' : ""}<div class="album-thumb">${thumbHtml}</div><div class="album-label">${isUnlocked ? a.name : "Terkunci"}</div>`;
-    if (isUnlocked) div.onclick = () => showAnimalCard(a, false);
-    grid.appendChild(div);
+    const thumb = isUnlocked ? (a.img ? `<img src="${a.img}" alt="${a.name}" onerror="this.outerHTML='<span>${a.emoji || "🐾"}</span>'"/>` : `<span>${a.emoji || "🐾"}</span>`) : "?";
+    div.innerHTML = `<span class="album-num">#${idx + 1}</span>${isUnlocked ? '<span class="album-check">✓</span>' : ""}<div class="album-thumb">${thumb}</div><div class="album-label">${isUnlocked ? a.name : "Terkunci"}</div>`;
+    if (isUnlocked) div.onclick = () => showAnimalCard(a, false); grid.appendChild(div);
   });
-  syncAnimalBlurUI();
-  showScreen("screenAlbum");
+  syncAnimalBlurUI(); showScreen("screenAlbum");
 }
 function getDbBaseUrl() { return (config.settings.dbUrl || DEFAULT_DB_URL).trim().replace(/\/+$/, ""); }
 async function saveScoreToFirebase(entry) {
-  const statusEl = document.getElementById("saveDbStatus");
-  const localList = JSON.parse(localStorage.getItem(LS_LOCAL_LB) || "[]");
-  localList.push(entry); localStorage.setItem(LS_LOCAL_LB, JSON.stringify(localList.slice(-100)));
-  try {
-    const res = await fetch(`${getDbBaseUrl()}/leaderboard.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    statusEl.textContent = "✅ Skor tersimpan ke Papan Peringkat online!";
-  } catch (e) { statusEl.textContent = "⚠️ Tersimpan lokal (cek koneksi/aturan Firebase)."; }
+  const statusEl = document.getElementById("saveDbStatus"), list = JSON.parse(localStorage.getItem(LS_LOCAL_LB) || "[]");
+  list.push(entry); localStorage.setItem(LS_LOCAL_LB, JSON.stringify(list.slice(-100)));
+  try { const res = await fetch(`${getDbBaseUrl()}/leaderboard.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) }); if (!res.ok) throw new Error(); statusEl.textContent = "✅ Skor tersimpan ke Papan Peringkat online!"; }
+  catch (e) { statusEl.textContent = "⚠️ Tersimpan lokal."; }
 }
-async function openLeaderboard() {
-  if (gameState.running && !gameState.ended) gameState.paused = true;
-  document.getElementById("modalResult").classList.remove("show");
-  showScreen("screenLeaderboard"); await fetchLeaderboard();
-}
+async function openLeaderboard() { if (gameState.running && !gameState.ended) gameState.paused = true; document.getElementById("modalResult").classList.remove("show"); showScreen("screenLeaderboard"); await fetchLeaderboard(); }
 async function fetchLeaderboard() {
-  const statusEl = document.getElementById("lbStatus"); statusEl.textContent = "Memuat data online dari Firebase...";
-  let rows = [];
-  try {
-    const res = await fetch(`${getDbBaseUrl()}/leaderboard.json`);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    if (data && typeof data === "object") rows = Object.values(data);
-    statusEl.textContent = `✅ Terhubung ke Firebase (${rows.length} data)`;
-  } catch (e) {
-    rows = JSON.parse(localStorage.getItem(LS_LOCAL_LB) || "[]");
-    statusEl.textContent = `⚠️ Menampilkan data lokal (${rows.length} data)`;
-  }
-  rows.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correct || 0) - (a.correct || 0));
-  lbData = rows; renderLeaderboard(); renderTeacherScores();
+  const statusEl = document.getElementById("lbStatus"); let rows = [];
+  try { const res = await fetch(`${getDbBaseUrl()}/leaderboard.json`); if (!res.ok) throw new Error(); const data = await res.json(); if (data && typeof data === "object") rows = Object.values(data); statusEl.textContent = `✅ Terhubung ke Firebase (${rows.length} data)`; }
+  catch (e) { rows = JSON.parse(localStorage.getItem(LS_LOCAL_LB) || "[]"); statusEl.textContent = `⚠️ Menampilkan data lokal (${rows.length} data)`; }
+  rows.sort((a, b) => (b.score || 0) - (a.score || 0)); lbData = rows; renderLeaderboard(); renderTeacherScores();
 }
 function filterLB(k) { lbFilter = k; document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === k)); renderLeaderboard(); }
 function renderLeaderboard() {
-  const tbody = document.getElementById("lbBody"); tbody.innerHTML = "";
-  const list = lbFilter === "ALL" ? lbData : lbData.filter(r => r.kelas === lbFilter);
-  if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Belum ada data peringkat.</td></tr>`; return; }
-  list.slice(0, 50).forEach((r, i) => {
-    const tr = document.createElement("tr"), rc = i === 0 ? "rank-1" : i === 1 ? "rank-2" : i === 2 ? "rank-3" : "";
-    tr.innerHTML = `<td><span class="rank-badge ${rc}">${i + 1}</span></td><td><b>${escapeHtml(r.name || "-")}</b></td><td>${escapeHtml(r.kelas || "-")}</td><td><b>${r.score || 0}</b></td><td>${r.correct || 0}</td><td>${r.stars || 0}</td><td>${r.animals || 0}</td>`;
-    tbody.appendChild(tr);
-  });
+  const tbody = document.getElementById("lbBody"); tbody.innerHTML = ""; const list = lbFilter === "ALL" ? lbData : lbData.filter(r => r.kelas === lbFilter);
+  if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Belum ada data.</td></tr>`; return; }
+  list.slice(0, 50).forEach((r, i) => { const tr = document.createElement("tr"), rc = i === 0 ? "rank-1" : i === 1 ? "rank-2" : i === 2 ? "rank-3" : ""; tr.innerHTML = `<td><span class="rank-badge ${rc}">${i + 1}</span></td><td><b>${escapeHtml(r.name || "-")}</b></td><td>${escapeHtml(r.kelas || "-")}</td><td><b>${r.score || 0}</b></td><td>${r.correct || 0}</td><td>${r.stars || 0}</td><td>${r.animals || 0}</td>`; tbody.appendChild(tr); });
 }
-function renderTeacherScores() {
-  const wrap = document.getElementById("teacherScoreList"); if (!wrap) return; wrap.innerHTML = "";
-  if (!lbData.length) { wrap.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">Belum ada skor siswa.</div>`; return; }
-  lbData.slice(0, 30).forEach((r, i) => {
-    const d = document.createElement("div"); d.className = "item-card";
-    d.textContent = `${i + 1}. ${r.name} (${r.kelas}) — Skor: ${r.score}, Benar: ${r.correct}, ★: ${r.stars}`;
-    wrap.appendChild(d);
-  });
-}
-function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+function renderTeacherScores() { const wrap = document.getElementById("teacherScoreList"); if (!wrap) return; wrap.innerHTML = lbData.slice(0, 30).map((r, i) => `<div class="item-card">${i + 1}. ${escapeHtml(r.name)} (${escapeHtml(r.kelas)}) — ${r.score}</div>`).join("") || `<div style="font-size:12px;">Belum ada skor.</div>`; }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
 
-function openTeacherLogin() {
-  if (gameState.running && !gameState.ended) gameState.paused = true;
-  document.getElementById("inputTeacherPin").value = "";
-  document.getElementById("loginWarn").classList.remove("show");
-  document.getElementById("modalLogin").classList.add("show");
-}
-function verifyTeacherPin() {
-  const pin = document.getElementById("inputTeacherPin").value.trim();
-  if (pin === (config.settings.teacherPin || "guru123")) {
-    document.getElementById("modalLogin").classList.remove("show");
-    openTeacherEditor();
-  } else document.getElementById("loginWarn").classList.add("show");
-}
+function openTeacherLogin() { if (gameState.running && !gameState.ended) gameState.paused = true; document.getElementById("inputTeacherPin").value = ""; document.getElementById("loginWarn").classList.remove("show"); document.getElementById("modalLogin").classList.add("show"); }
+function verifyTeacherPin() { if (document.getElementById("inputTeacherPin").value.trim() === (config.settings.teacherPin || "guru123")) { document.getElementById("modalLogin").classList.remove("show"); openTeacherEditor(); } else document.getElementById("loginWarn").classList.add("show"); }
 function openTeacherEditor() {
-  document.getElementById("setDuration").value = config.settings.duration;
-  document.getElementById("setQCount").value = config.settings.questionCount;
-  document.getElementById("setPtsRight").value = config.settings.ptsRight;
-  document.getElementById("setPtsStar").value = config.settings.ptsStar;
-  document.getElementById("setPenalty").value = config.settings.penaltySec;
-  document.getElementById("setPin").value = config.settings.teacherPin;
-  document.getElementById("setDbUrl").value = config.settings.dbUrl || DEFAULT_DB_URL;
+  ["setDuration","setQCount","setPtsRight","setPtsStar","setPenalty","setPin","setDbUrl"].forEach((id, i) => { const vals = [config.settings.duration, config.settings.questionCount, config.settings.ptsRight, config.settings.ptsStar, config.settings.penaltySec, config.settings.teacherPin, config.settings.dbUrl || DEFAULT_DB_URL]; document.getElementById(id).value = vals[i]; });
   renderTeacherEditors(); fetchLeaderboard(); showScreen("screenTeacher");
 }
-function switchTeacherTab(tabId, btn) {
-  document.querySelectorAll(".teacher-sec").forEach(s => s.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(tabId).classList.add("active"); btn.classList.add("active");
-}
+function switchTeacherTab(tabId, btn) { document.querySelectorAll(".teacher-sec").forEach(s => s.classList.remove("active")); document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); document.getElementById(tabId).classList.add("active"); btn.classList.add("active"); }
 function renderTeacherEditors() {
   const qWrap = document.getElementById("editorSoalList"); qWrap.innerHTML = "";
   config.questions.forEach((q, idx) => {
     const card = document.createElement("div"); card.className = "editor-card";
-    card.innerHTML = `<div class="editor-card-head"><span class="editor-num-badge">Soal #${idx + 1}</span><button class="btn-sm del" onclick="removeSoalCard(${idx})">Hapus</button></div>
-      <div class="field-label">Kategori</div><input class="input-text q-cat" value="${escapeHtml(q.cat || "IPAS")}"/>
-      <div class="field-label">Pertanyaan</div><textarea class="input-area q-text">${escapeHtml(q.q || "")}</textarea>
-      <div class="opts-2x2"><input class="input-text q-o0" value="${escapeHtml(q.opts?.[0]||"")}" placeholder="Pilihan A"/><input class="input-text q-o1" value="${escapeHtml(q.opts?.[1]||"")}" placeholder="Pilihan B"/><input class="input-text q-o2" value="${escapeHtml(q.opts?.[2]||"")}" placeholder="Pilihan C"/><input class="input-text q-o3" value="${escapeHtml(q.opts?.[3]||"")}" placeholder="Pilihan D"/></div>
-      <div class="ans-row"><span>Jawaban Benar:</span><select class="q-ans"><option value="0" ${q.ans==0?"selected":""}>A</option><option value="1" ${q.ans==1?"selected":""}>B</option><option value="2" ${q.ans==2?"selected":""}>C</option><option value="3" ${q.ans==3?"selected":""}>D</option></select></div>
-      <div class="field-label">Pembahasan</div><input class="input-text q-exp" value="${escapeHtml(q.exp || "")}"/>`;
+    card.innerHTML = `<div class="editor-card-head"><span class="editor-num-badge">Soal #${idx + 1}</span><button class="btn-sm del" onclick="removeSoalCard(${idx})">Hapus</button></div><input class="input-text q-cat" value="${escapeHtml(q.cat || "IPAS")}"/><textarea class="input-area q-text">${escapeHtml(q.q || "")}</textarea><div class="opts-2x2"><input class="input-text q-o0" value="${escapeHtml(q.opts?.[0]||"")}"/><input class="input-text q-o1" value="${escapeHtml(q.opts?.[1]||"")}"/><input class="input-text q-o2" value="${escapeHtml(q.opts?.[2]||"")}"/><input class="input-text q-o3" value="${escapeHtml(q.opts?.[3]||"")}"/></div><div class="ans-row"><span>Jawaban:</span><select class="q-ans"><option value="0" ${q.ans==0?"selected":""}>A</option><option value="1" ${q.ans==1?"selected":""}>B</option><option value="2" ${q.ans==2?"selected":""}>C</option><option value="3" ${q.ans==3?"selected":""}>D</option></select></div><input class="input-text q-exp" value="${escapeHtml(q.exp || "")}"/>`;
     qWrap.appendChild(card);
   });
   const aWrap = document.getElementById("editorSatwaList"); aWrap.innerHTML = "";
   config.animals.forEach((a, idx) => {
-    const card = document.createElement("div"); card.className = "editor-card";
-    const imgUrl = (a.img || "").trim();
-    const previewHtml = imgUrl ? `<img class="photo-preview-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(a.name)}" onerror="this.outerHTML='<div class=photo-preview-placeholder>${a.emoji||"🐾"}</div>'"/>` : `<div class="photo-preview-placeholder">${a.emoji||"🐾"}</div>`;
-    card.innerHTML = `<div class="editor-card-head"><span class="editor-num-badge">Satwa #${idx + 1}</span><button class="btn-sm del" onclick="removeSatwaCard(${idx})">Hapus</button></div>
-      <div class="form-grid"><div><div class="field-label">Nama Satwa</div><input class="input-text a-name" value="${escapeHtml(a.name || "")}"/></div><div><div class="field-label">Asal Daerah</div><input class="input-text a-origin" value="${escapeHtml(a.origin || "")}"/></div></div>
-      <div class="field-label">Emoji Cadangan</div><input class="input-text a-emoji" value="${escapeHtml(a.emoji || "🐾")}"/>
-      <div class="field-label">URL Foto Satwa (JPG/PNG)</div><input class="input-text a-img" value="${escapeHtml(imgUrl)}" placeholder="https://.../foto.jpg" oninput="handleAnimalUrlInput(this)"/>
-      <div class="photo-preview-box">${previewHtml}<div style="font-size:11.5px;color:#365042;font-weight:700;">Preview foto satwa (otomatis ter-blur saat aktif)</div></div>
-      <div class="field-label">Judul Perkenalan</div><input class="input-text a-intro-title" value="${escapeHtml(a.introTitle || "")}"/>
-      <div class="field-label">Deskripsi Singkat</div><textarea class="input-area a-intro">${escapeHtml(a.intro || "")}</textarea>
-      <div class="field-label">Fakta Unik</div><textarea class="input-area a-fact">${escapeHtml(a.fact || "")}</textarea>`;
+    const card = document.createElement("div"); card.className = "editor-card"; const imgUrl = (a.img || "").trim();
+    const prev = imgUrl ? `<img class="photo-preview-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(a.name)}" onerror="this.outerHTML='<div class=photo-preview-placeholder>${a.emoji||"🐾"}</div>'"/>` : `<div class="photo-preview-placeholder">${a.emoji||"🐾"}</div>`;
+    card.innerHTML = `<div class="editor-card-head"><span class="editor-num-badge">Satwa #${idx + 1}</span><button class="btn-sm del" onclick="removeSatwaCard(${idx})">Hapus</button></div><div class="form-grid"><input class="input-text a-name" value="${escapeHtml(a.name || "")}"/><input class="input-text a-origin" value="${escapeHtml(a.origin || "")}"/></div><input class="input-text a-emoji" value="${escapeHtml(a.emoji || "🐾")}"/><input class="input-text a-img" value="${escapeHtml(imgUrl)}" oninput="handleAnimalUrlInput(this)"/><div class="photo-preview-box">${prev}<div style="font-size:11.5px;font-weight:700;">Preview blur area muka</div></div><input class="input-text a-intro-title" value="${escapeHtml(a.introTitle || "")}"/><textarea class="input-area a-intro">${escapeHtml(a.intro || "")}</textarea><textarea class="input-area a-fact">${escapeHtml(a.fact || "")}</textarea>`;
     aWrap.appendChild(card);
   });
   syncAnimalBlurUI();
 }
 function handleAnimalUrlInput(inputEl) {
-  const box = inputEl.nextElementSibling; if (!box) return;
-  const url = inputEl.value.trim(), card = inputEl.closest(".editor-card"), emoji = card?.querySelector(".a-emoji")?.value.trim() || "🐾", name = card?.querySelector(".a-name")?.value.trim() || "Satwa";
-  const imgTarget = box.querySelector(".photo-preview-img, .photo-preview-placeholder"); if (!imgTarget) return;
-  if (url) imgTarget.outerHTML = `<img class="photo-preview-img" src="${escapeHtml(url)}" alt="${escapeHtml(name)}" onerror="this.outerHTML='<div class=photo-preview-placeholder>${escapeHtml(emoji)}</div>'"/>`;
-  else imgTarget.outerHTML = `<div class="photo-preview-placeholder">${escapeHtml(emoji)}</div>`;
+  const box = inputEl.nextElementSibling; if (!box) return; const url = inputEl.value.trim(), card = inputEl.closest(".editor-card"), emoji = card?.querySelector(".a-emoji")?.value.trim() || "🐾", name = card?.querySelector(".a-name")?.value.trim() || "Satwa";
+  const target = box.querySelector(".photo-preview-img, .photo-preview-placeholder"); if (!target) return;
+  target.outerHTML = url ? `<img class="photo-preview-img" src="${escapeHtml(url)}" alt="${escapeHtml(name)}" onerror="this.outerHTML='<div class=photo-preview-placeholder>${escapeHtml(emoji)}</div>'"/>` : `<div class="photo-preview-placeholder">${escapeHtml(emoji)}</div>`;
   syncAnimalBlurUI();
 }
 function collectEditorDrafts() {
-  const qCards = [...document.querySelectorAll("#editorSoalList .editor-card")];
-  if (qCards.length) config.questions = qCards.map(c => ({ cat: c.querySelector(".q-cat").value.trim() || "IPAS", q: c.querySelector(".q-text").value.trim(), opts: [c.querySelector(".q-o0").value.trim()||"-", c.querySelector(".q-o1").value.trim()||"-", c.querySelector(".q-o2").value.trim()||"-", c.querySelector(".q-o3").value.trim()||"-"], ans: Number(c.querySelector(".q-ans").value) || 0, exp: c.querySelector(".q-exp").value.trim() }));
-  const aCards = [...document.querySelectorAll("#editorSatwaList .editor-card")];
-  if (aCards.length) config.animals = aCards.map((c, i) => ({ id: config.animals[i]?.id || (i + 1), name: c.querySelector(".a-name").value.trim() || `Satwa ${i + 1}`, origin: c.querySelector(".a-origin").value.trim() || "Nusantara", emoji: c.querySelector(".a-emoji").value.trim() || "🐾", img: c.querySelector(".a-img").value.trim(), introTitle: c.querySelector(".a-intro-title").value.trim(), intro: c.querySelector(".a-intro").value.trim(), fact: c.querySelector(".a-fact").value.trim() }));
+  const qCards = [...document.querySelectorAll("#editorSoalList .editor-card")]; if (qCards.length) config.questions = qCards.map(c => ({ cat: c.querySelector(".q-cat").value.trim() || "IPAS", q: c.querySelector(".q-text").value.trim(), opts: [c.querySelector(".q-o0").value.trim()||"-", c.querySelector(".q-o1").value.trim()||"-", c.querySelector(".q-o2").value.trim()||"-", c.querySelector(".q-o3").value.trim()||"-"], ans: Number(c.querySelector(".q-ans").value) || 0, exp: c.querySelector(".q-exp").value.trim() }));
+  const aCards = [...document.querySelectorAll("#editorSatwaList .editor-card")]; if (aCards.length) config.animals = aCards.map((c, i) => ({ id: config.animals[i]?.id || (i + 1), name: c.querySelector(".a-name").value.trim() || `Satwa ${i + 1}`, origin: c.querySelector(".a-origin").value.trim() || "Nusantara", emoji: c.querySelector(".a-emoji").value.trim() || "🐾", img: c.querySelector(".a-img").value.trim(), introTitle: c.querySelector(".a-intro-title").value.trim(), intro: c.querySelector(".a-intro").value.trim(), fact: c.querySelector(".a-fact").value.trim() }));
 }
-function addNewSoalCard() { collectEditorDrafts(); config.questions.push({ cat: "IPAS", q: "Pertanyaan baru...", opts: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"], ans: 0, exp: "Pembahasan." }); renderTeacherEditors(); }
-function removeSoalCard(idx) { if (config.questions.length <= 1) return alert("Minimal harus ada 1 soal."); collectEditorDrafts(); config.questions.splice(idx, 1); renderTeacherEditors(); }
-function addNewSatwaCard() { collectEditorDrafts(); config.animals.push({ id: Date.now(), name: "Satwa Baru", origin: "Nusantara", emoji: "🐾", img: "", introTitle: "Kenalan yuk!", intro: "Deskripsi satwa.", fact: "Fakta unik satwa." }); renderTeacherEditors(); }
-function removeSatwaCard(idx) { if (config.animals.length <= 1) return alert("Minimal harus ada 1 satwa."); collectEditorDrafts(); config.animals.splice(idx, 1); renderTeacherEditors(); }
+function addNewSoalCard() { collectEditorDrafts(); config.questions.push({ cat: "IPAS", q: "Pertanyaan baru...", opts: ["A","B","C","D"], ans: 0, exp: "" }); renderTeacherEditors(); }
+function removeSoalCard(i) { if (config.questions.length <= 1) return; collectEditorDrafts(); config.questions.splice(i, 1); renderTeacherEditors(); }
+function addNewSatwaCard() { collectEditorDrafts(); config.animals.push({ id: Date.now(), name: "Satwa Baru", origin: "Nusantara", emoji: "🐾", img: "", introTitle: "Kenalan yuk!", intro: "", fact: "" }); renderTeacherEditors(); }
+function removeSatwaCard(i) { if (config.animals.length <= 1) return; collectEditorDrafts(); config.animals.splice(i, 1); renderTeacherEditors(); }
 function saveAllTeacherChanges() {
   collectEditorDrafts();
-  config.settings.duration = Math.max(30, Number(document.getElementById("setDuration").value) || 120);
-  config.settings.questionCount = Math.max(1, Number(document.getElementById("setQCount").value) || 10);
-  config.settings.ptsRight = Math.max(10, Number(document.getElementById("setPtsRight").value) || 150);
-  config.settings.ptsStar = Math.max(1, Number(document.getElementById("setPtsStar").value) || 10);
-  config.settings.penaltySec = Math.max(1, Number(document.getElementById("setPenalty").value) || 5);
-  config.settings.teacherPin = (document.getElementById("setPin").value || "guru123").trim();
-  config.settings.dbUrl = (document.getElementById("setDbUrl").value || DEFAULT_DB_URL).trim();
+  config.settings = { duration: Math.max(30, Number(document.getElementById("setDuration").value) || 120), questionCount: Math.max(1, Number(document.getElementById("setQCount").value) || 10), ptsRight: Math.max(10, Number(document.getElementById("setPtsRight").value) || 150), ptsStar: Math.max(1, Number(document.getElementById("setPtsStar").value) || 10), penaltySec: Math.max(1, Number(document.getElementById("setPenalty").value) || 5), teacherPin: (document.getElementById("setPin").value || "guru123").trim(), dbUrl: (document.getElementById("setDbUrl").value || DEFAULT_DB_URL).trim() };
   persistConfig(); alert("✅ Semua perubahan berhasil disimpan!");
 }
-function resetDefaultContent() {
-  if (!confirm("Kembalikan soal & data satwa ke 10 data bawaan?")) return;
-  config.questions = DEFAULT_QUESTIONS.map(x => ({...x, opts:[...x.opts]}));
-  config.animals = DEFAULT_ANIMALS.map(x => ({...x}));
-  persistConfig(); renderTeacherEditors(); alert("✅ Data soal & satwa dikembalikan ke bawaan.");
-}
-function resetAlbumOnly() {
-  if (!confirm("Reset semua koleksi satwa yang sudah terbuka di perangkat ini?")) return;
-  unlockedAlbum = []; localStorage.setItem(LS_ALBUM, "[]"); alert("✅ Album koleksi direset.");
-}
+function resetDefaultContent() { if (!confirm("Kembalikan ke 10 soal & 10 satwa bawaan?")) return; config.questions = DEFAULT_QUESTIONS.map(x=>({...x,opts:[...x.opts]})); config.animals = DEFAULT_ANIMALS.map(x=>({...x})); persistConfig(); renderTeacherEditors(); alert("✅ Dikembalikan."); }
+function resetAlbumOnly() { if (!confirm("Reset album koleksi terbuka?")) return; unlockedAlbum = []; localStorage.setItem(LS_ALBUM, "[]"); alert("✅ Direset."); }
 fetchLeaderboard();
 </script>
 </body>
